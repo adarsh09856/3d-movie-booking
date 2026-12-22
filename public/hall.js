@@ -4,6 +4,20 @@ export function hall({scene,add,lit,flat,texture,grain,rect,rounded,black,steel,
   const videoMap=new T.VideoTexture(film)
   videoMap.colorSpace=T.SRGBColorSpace
   const movie=new T.Mesh(new T.PlaneGeometry(screenWidth,screenHeight),flat(0xffffff,{map:videoMap,toneMapped:false}))
+  const title=texture(1280,720,(ctx,w,h)=>{
+    const wash=ctx.createRadialGradient(640,330,10,640,330,650)
+    wash.addColorStop(0,'#14473c');wash.addColorStop(1,'#020909')
+    ctx.fillStyle=wash;ctx.fillRect(0,0,w,h)
+    ctx.textAlign='center'
+    ctx.strokeStyle='#b09c6099'
+    for(const r of [235,248,297]){
+      ctx.beginPath();ctx.arc(640,360,r,0,Math.PI*2);ctx.stroke()
+    }
+    ctx.fillStyle='#f8dfa5';ctx.font='500 34px Georgia';ctx.fillText('A V E N G E R S',640,280)
+    ctx.font='bold 122px Georgia';ctx.fillText('DOOMSDAY',640,419)
+    ctx.fillStyle='#b9d7c4';ctx.font='26px Arial';ctx.fillText('N O C T U R N E     /     S C R E E N   0 2',640,510)
+  })
+  movie.material.map=title
   movie.position.set(0,screenY,.09)
   scene.add(movie)
   const soft=texture(192,192,(c,w,h)=>{
@@ -189,6 +203,7 @@ export function hall({scene,add,lit,flat,texture,grain,rect,rounded,black,steel,
   const update=y=>{
     roof.visible=rib.visible=pin.visible=cove.visible=starMesh.visible=y<9.15
     shafts.visible=y<9.15
+    movie.material.map=film.readyState>=2&&!film.error?videoMap:title
     if(film.paused&&film.readyState>=2)videoMap.needsUpdate=true
     const time=film.currentTime+(film.projectionOffset||0)
     if(film.readyState<2||time===last)return

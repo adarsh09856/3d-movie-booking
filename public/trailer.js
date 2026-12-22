@@ -4,6 +4,10 @@ export function startTrailer(){
   const sound=document.getElementById('sound'), official=document.getElementById('official')
   official.href='https://www.youtube.com/watch?v='+videoId
   const video=document.getElementById('film')
+  if(video.hasAttribute('data-no-clip')){
+    sound.hidden=true
+    return {pause(){},resume(){},playing:false,player:video}
+  }
   let audible=false
   function state(enabled){
     audible=enabled
@@ -58,6 +62,9 @@ export function startTrailer(){
   }
   function recover(){
     if(hold||document.hidden)return
+    if(video.error&&document.body.hasAttribute('data-browser-booking')){
+      sound.hidden=true;retry.hidden=true;hold=true;return
+    }
     if(!reloaded&&video.error?.code===2){
       reloaded=true
       video.load()

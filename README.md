@@ -2,6 +2,14 @@
 
 Open **Start Cinema.cmd** on Windows, or run `npm ci` followed by `npm start` with Node.js 22.13 or later. Visit [Nocturne](http://127.0.0.1:4176/). To play the trailer in the theatre, place an authorized H.264/AAC file at public/doomsday.mp4 before starting the server. The trailer and promotional reels are excluded from this repository.
 
+## Deploy to Vercel
+
+Import this repository at its root with the Other preset. Leave build settings at their repository defaults. To check the same output locally, run `npm ci --include=dev` and `npm run build`, then serve `dist` over localhost.
+
+This build runs in the browser. Tickets and seat reservations persist in that browser only. No payment is processed. The local Node server described below retains its SQLite booking system.
+
+For in-theatre playback set `CINEMA_VIDEO_URL` before building to a public HTTPS link to an authorized MP4. The host must allow cross-origin video use from your website and should support byte ranges. This address is visible to visitors. Alternatively, build locally with the authorized file at `public/doomsday.mp4`. Without either source the screen shows the movie title and the official trailer opens separately.
+
 ## Try it
 
 1. Change the showtime or keep the default evening screening. The six demonstration venues use India time.

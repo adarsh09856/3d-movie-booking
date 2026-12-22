@@ -2,6 +2,12 @@ import {seats,classes,movie,venues,times,dates,dateText,showText,availableShows,
 import {createRoom} from './theatre.js'
 import {swoop} from './acoustics.js'
 import {startTrailer} from './trailer.js'
+const hosted=document.body.hasAttribute('data-browser-booking')
+async function request(path,options){
+ if(!hosted)return fetch(path,options)
+ const {browserTickets}=await import('./browser-tickets.js')
+ return browserTickets(path,options)
+}
 const $=id=>document.getElementById(id)
 const modal=$('modal')
 const money=n=>'₹'+n.toLocaleString('en-IN')
@@ -118,7 +124,7 @@ function bestPair(){
 async function loadShow(key){
   active=false;render()
   try{
-    const response=await fetch('/api/seats?show='+encodeURIComponent(key))
+    const response=await request('/api/seats?show='+encodeURIComponent(key))
     if(!response.ok)throw Error('Select a new showtime.')
     taken=await response.json()
     show=key;ids=[];food=menu.map(()=>0);requestId=null;active=true
@@ -181,7 +187,7 @@ async function confirm(b){
   busy=true;b.disabled=true;b.textContent='Reserving seats…'
   requestId ||= crypto.randomUUID()
   try{
-    const response=await fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({show,ids,food,method,request:requestId})})
+    const response=await request('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({show,ids,food,method,request:requestId})})
     const data=await response.json()
     if(response.status===409){
       taken=data.taken;ids=ids.filter(id=>!taken.includes(id));requestId=null;render();view('overview')
@@ -197,13 +203,18 @@ function ticket(t,fresh=false){
   const [place,date,time,screen]=showText(t.show)
   const items=menu.flatMap(([name],i)=>t.food[i]?[t.food[i]+' × '+name]:[])
   popup('ticket',fresh?'Booking confirmed':'Your ticket','<article class="ticket"><small>N O C T U R N E &nbsp; / &nbsp; DEMO TICKET</small><h2>'+movie+'</h2>'+place+'<br>'+date+' · '+time+' · '+screen+
-    '<div class="tear"></div><h3>'+t.ids.join(' · ')+'</h3><p>'+items.join(' · ')+'</p><img alt="Booking QR" src="/api/qr?id='+t.id+'"><small>'+t.id.slice(0,8).toUpperCase()+' · '+t.method+' · '+money(t.total)+'</small></article>',
+    '<div class="tear"></div><h3>'+t.ids.join(' · ')+'</h3><p>'+items.join(' · ')+'</p><img alt="Booking QR" '+(hosted?'':'src="/api/qr?id='+t.id+'"')+'><small>'+t.id.slice(0,8).toUpperCase()+' · '+t.method+' · '+money(t.total)+'</small></article>',
     '<footer class="cart"><button data-action="history">My tickets</button><button class="primary" data-action="print">Save or print ticket</button></footer>')
+  if(hosted){
+    const qr=modal.querySelector('img[alt="Booking QR"]')
+    const text=['NOCTURNE DEMO',movie,...showText(t.show),t.ids.join(', '),t.id].join('\n')
+    import('qrcode').then(({default:code})=>code.toDataURL(text,{width:360,margin:3})).then(src=>qr.src=src).catch(()=>notify('Unable to draw QR code.'))
+  }
 }
 let history=[],resumeTrailer=false
 async function tickets(){
   try{
-    const res=await fetch('/api/tickets')
+    const res=await request('/api/tickets')
     if(!res.ok)throw Error()
     history=await res.json()
     popup('history','My tickets',history.map((t,i)=>'<button data-history="'+i+'" class="history"><strong>'+movie+' ↗</strong><p>'+showText(t.show).join(' · ')+'</p><span class="accent">'+t.ids.join(', ')+' · '+money(t.total)+'</span></button>').join('')||'<p>Your bookings on this browser will appear here.</p>')

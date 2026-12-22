@@ -1,7 +1,7 @@
 import {hall} from './hall.js'
 import {perspective} from './acoustics.js'
 import * as T from 'three'
-import {RoundedBoxGeometry} from '/round.js'
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {seats} from './shows.js'
 
 const v=(...args)=>new T.Vector3(...args)
