@@ -23,14 +23,15 @@ The server stores demo bookings in bookings.sqlite and uses an HTTP-only browser
 
 For temporary data, set the environment variable `CINEMA_DB` to `:memory:` before starting the Node server. For a different port, set `PORT`. The server listens on loopback only.
 
-## Project links
+## Code & contact
 
-Edit the three settings at the top of [creator.js](public/creator.js) before publishing. Use public links only. Leave a setting empty to show “Coming soon”.
+**Request code on Instagram** opens [@swe_adarsh_nule](https://www.instagram.com/swe_adarsh_nule/). Visitors can DM **MOVIE** to request the project files. The creator shares the files manually.
 
-- `sourceURL` opens this project's source code checkout or enquiry page.
+Edit the two optional settings at the top of [creator.js](public/creator.js) before publishing. Use public links only. Leave a setting empty to show “Coming soon”.
+
 - `supportURL` opens your optional coffee or tip page.
 - `contactURL` opens a business profile or a `mailto:` link for custom development.
 
-Use HTTPS for the checkout and support pages. Keep credentials and paid downloads outside the public site. These links send visitors to an external service. The demo does not process purchases or deliver files.
+Use an HTTPS link for your tip page. The site opens that page directly and does not collect payment details.
 
-On the published HTTPS site, **Project links → Copy demo link** copies the current website address without its query or fragment. Use that address for demo requests.
+On the published HTTPS site, **Code & contact → Copy demo link** copies the current website address without its query or fragment. Use that address for demo requests.

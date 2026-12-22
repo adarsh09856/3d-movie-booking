@@ -1,14 +1,14 @@
 // Public creator settings only. Never put API credentials in this file.
 (() => {
  // Paste a public link between the corresponding quotes. Empty = coming soon.
- const sourceURL = '' // https://... checkout or source enquiry for this project
  const supportURL = '' // https://... optional coffee / tip page
  const contactURL = '' // https://... business profile or mailto:...
+ const instagramURL = 'https://www.instagram.com/swe_adarsh_nule/'
  const project = '3D Movie Booking'
  const accent = '#f9c681'
  const credit = '© 2026 Adarsh Nule'
  const icons = {
-  code:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16',
+  instagram:'M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17.3 6.7h.1',
   work:'M3 18l2-5L17 1l5 5L10 18l-7 2zM14 4l5 5M15 21h7',
   cup:'M3 8h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M6 2v2m4-2v2m4-2v2',
   share:'M12 16V2m-5 5 5-5 5 5M4 12v9h16v-9',
@@ -46,7 +46,7 @@
  <dialog aria-labelledby="heading">
  <div class="by"><span>By Adarsh Nule</span><button class="exit" aria-label="Close">${icon('close')}</button></div>
  <h2 id="heading">${project}</h2>
- <p>Try the demo for free. Source code is sold separately. Coffee tips are optional.</p>
+ <p>Message @swe_adarsh_nule on Instagram for the project files.</p>
  <div id="actions"></div>
  <button class="item" id="share" hidden>${icon('share')}<span><strong>Copy demo link</strong><small role="status">Share this interactive website</small></span></button>
  <input readonly hidden aria-label="Demo URL">
@@ -67,9 +67,9 @@
   row.innerHTML=icon(name)+'<span><strong>'+title+'</strong><small>'+detail+'</small></span>'+(active?'<i>↗</i>':'<em>Coming soon</em>')
   find('#actions').append(row)
  }
- link('code','Get the source code','Project files and pricing',sourceURL)
+ link('instagram','Request code on Instagram','Send “MOVIE” in a DM',instagramURL)
  link('cup','Buy me a coffee','Support this project',supportURL)
- link('work','Hire me for development','Websites and interactive 3D',contactURL)
+ link('work','Hire me','Websites and interactive 3D',contactURL)
  const share=find('#share')
  if(location.protocol==='https:'&&!/^(localhost|127\.|\[::1\]|0\.0\.0\.0|github\.com$)/i.test(location.hostname)){
   const url=location.origin+location.pathname
@@ -97,7 +97,7 @@
     button:hover{background:#1a2333}button:focus-visible{outline:2px solid ${accent};outline-offset:3px}
     @media(max-width:1000px){button{width:37px;height:37px;padding:0}span{display:none}}
     @media print{:host{display:none}}
-   </style><button type="button" aria-label="Project links, support and contact" title="Project links, support and contact" aria-haspopup="dialog">${icon('code')}<span>Project links</span></button>`
+   </style><button type="button" aria-label="Get code, support or hire Adarsh Nule" title="Get code, support or hire Adarsh Nule" aria-haspopup="dialog">${icon('instagram')}<span>Code &amp; contact</span></button>`
    root.querySelector('button').onclick=()=>{if(!panel.open)panel.showModal()}
   }
  })
