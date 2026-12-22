@@ -195,3 +195,6 @@ header{padding:0 18px;height:51px}
   #sound:after{content:"Sound on"}
   #sound[aria-pressed=false]:after{content:"Sound off"}
 }
+
+@media(max-width:520px){header nav{gap:8px}}
+@media(max-width:385px){body>header{padding-inline:10px}#mine{font-size:11px;padding-inline:9px}#mine svg{display:none}#brand{letter-spacing:.1em}}

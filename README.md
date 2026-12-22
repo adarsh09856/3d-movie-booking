@@ -22,3 +22,15 @@ The supplied 1080p trailer runs locally from `public/doomsday.mp4`. The cinema m
 The server stores demo bookings in bookings.sqlite and uses an HTTP-only browser cookie to find tickets. Clearing cookies removes access to that browser's history. A database constraint prevents selling the same seat twice for a show. The server recalculates the bill before confirming. Prices, showtimes, occupancy, and payment screens are simulated. The QR code identifies the local demo booking and cannot be used for admission.
 
 For temporary data, set the environment variable `CINEMA_DB` to `:memory:` before starting the Node server. For a different port, set `PORT`. The server listens on loopback only.
+
+## Project links
+
+Edit the three settings at the top of [creator.js](public/creator.js) before publishing. Use public links only. Leave a setting empty to show “Coming soon”.
+
+- `sourceURL` opens this project's source code checkout or enquiry page.
+- `supportURL` opens your optional coffee or tip page.
+- `contactURL` opens a business profile or a `mailto:` link for custom development.
+
+Use HTTPS for the checkout and support pages. Keep credentials and paid downloads outside the public site. These links send visitors to an external service. The demo does not process purchases or deliver files.
+
+On the published HTTPS site, **Project links → Copy demo link** copies the current website address without its query or fragment. Use that address for demo requests.
