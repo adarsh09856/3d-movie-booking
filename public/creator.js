@@ -46,7 +46,7 @@
  <dialog aria-labelledby="heading">
  <div class="by"><span>By Adarsh Nule</span><button class="exit" aria-label="Close">${icon('close')}</button></div>
  <h2 id="heading">${project}</h2>
- <p>Message @swe_adarsh_nule on Instagram for the project files.</p>
+ <p>Open the movie booking reel on @swe_adarsh_nule’s Instagram profile.</p>
  <div id="actions"></div>
  <button class="item" id="share" hidden>${icon('share')}<span><strong>Copy demo link</strong><small role="status">Share this interactive website</small></span></button>
  <input readonly hidden aria-label="Demo URL">
@@ -62,6 +62,7 @@
      ((name==='work'||name==='cup')&&dest.protocol==='mailto:'&&dest.pathname.includes('@'))
   }catch{}
   const row=document.createElement(active?'a':'div')
+  row.id=name
   row.className=active?'item':'item pending'
   if(active){row.href=url;row.rel='noopener noreferrer';row.target='_blank'}
   row.innerHTML=icon(name)+'<span><strong>'+title+'</strong><small>'+detail+'</small></span>'+(active?'<i>↗</i>':'<em>Coming soon</em>')
@@ -86,19 +87,50 @@
  }
  panel.addEventListener('close',()=>{find('input').hidden=true;find('#share small').textContent='Share this interactive website'})
  for(const type of ['wheel','touchstart','touchmove','keydown','click'])shadow.addEventListener(type,e=>e.stopPropagation())
+ const layout=document.createElement('style')
+ layout.textContent=`
+ @media(max-width:850px){
+ body>header{position:relative;height:98px;box-sizing:border-box;padding-bottom:47px}
+ body>header project-info{position:absolute;left:50%;top:49px;transform:translateX(-50%)}
+ body>main{min-height:calc(100dvh - 98px)}
+ }
+ `
+ document.head.append(layout)
  customElements.define('project-info',class extends HTMLElement{
   connectedCallback(){
    if(this.shadowRoot)return
    const root=this.attachShadow({mode:'open'})
    root.innerHTML=`<style>
-    :host{display:inline-flex;pointer-events:auto;flex-shrink:0}
-    button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:40px;border:1px solid #ffffff57;padding:0 15px;height:42px;background:#101722a8;color:#fff;cursor:pointer;font:600 13px system-ui,sans-serif;backdrop-filter:blur(12px);white-space:nowrap}
-    svg{height:18px;width:18px;color:${accent}}
-    button:hover{background:#1a2333}button:focus-visible{outline:2px solid ${accent};outline-offset:3px}
-    @media(max-width:1000px){button{width:37px;height:37px;padding:0}span{display:none}}
+    :host{display:inline-flex;flex:0 0 auto;box-sizing:border-box;pointer-events:auto;align-items:center;justify-content:center;padding:3px;background:#17202cdb;border:1px solid #ffffff3b;box-shadow:0 6px 24px #0c16222e;backdrop-filter:blur(18px);border-radius:32px}
+    button,a{box-sizing:border-box;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 13px;font:600 13px DM,system-ui,sans-serif;white-space:nowrap;text-decoration:none;color:white;cursor:pointer;background:none;border:0;border-radius:24px;transition:background-color .18s}
+    button{background:#ffffff18}
+    button:hover,a:hover{background:#ffffff29}
+    :focus-visible{outline:2px solid #ff9b68;outline-offset:-1px}
+    svg{flex:none;width:16px;height:16px;color:#ff9b68}
+    @media(max-width:960px){button,a{font-size:12px;padding:0 8px;gap:5px;height:33px}}
+    @media(max-width:490px){:host{width:min(94vw,390px)}button,a{flex:1;padding:0 4px}}
+    @media(max-width:369px){button,a{font-size:11px;gap:4px;padding:0 2px}svg{width:14px;height:14px}}
+    @media(max-width:319px){button,a{font-size:10px;gap:2px;padding:0 1px}svg{display:none}}
     @media print{:host{display:none}}
-   </style><button type="button" aria-label="Get code, support or hire Adarsh Nule" title="Get code, support or hire Adarsh Nule" aria-haspopup="dialog">${icon('instagram')}<span>Code &amp; contact</span></button>`
-   root.querySelector('button').onclick=()=>{if(!panel.open)panel.showModal()}
+   </style>`
+   this.setAttribute('role','group')
+   this.setAttribute('aria-label','Project and contact')
+   for(const [name,label] of [['instagram','Get code'],['cup','Buy me a coffee'],['work','Hire me']]){
+    const row=find('#'+name)
+    const direct=name!=='instagram'&&row.tagName==='A'
+    const item=document.createElement(direct?'a':'button')
+    if(direct){
+     item.href=row.href
+     item.title=name==='cup'&&!supportURL?'Ask about supporting this project by email':row.textContent
+     if(item.protocol==='https:'){item.target='_blank';item.rel='noopener noreferrer'}
+    }else{
+     item.type='button';item.setAttribute('aria-haspopup','dialog')
+     item.onclick=()=>{if(!panel.open)panel.showModal()}
+    }
+    item.innerHTML=icon(name)+label
+    root.append(item)
+   }
   }
  })
 })()
+
