@@ -2,7 +2,7 @@
 (() => {
  // Paste a public link between the corresponding quotes. Empty = coming soon.
  const supportURL = '' // https://... optional coffee / tip page
- const contactURL = '' // https://... business profile or mailto:...
+ const contactURL = 'mailto:support@kodewaves.in' // https://... business profile or mailto:...
  const instagramURL = 'https://www.instagram.com/swe_adarsh_nule/'
  const project = '3D Movie Booking'
  const accent = '#f9c681'
@@ -59,7 +59,7 @@
   if(url)try{
    const dest=new URL(url)
    active=(dest.protocol==='https:'&&!dest.username&&!dest.password&&!/(^|\.)github(usercontent)?\.com$/i.test(dest.hostname))||
-     (name==='work'&&dest.protocol==='mailto:'&&dest.pathname.includes('@'))
+     ((name==='work'||name==='cup')&&dest.protocol==='mailto:'&&dest.pathname.includes('@'))
   }catch{}
   const row=document.createElement(active?'a':'div')
   row.className=active?'item':'item pending'
@@ -67,9 +67,9 @@
   row.innerHTML=icon(name)+'<span><strong>'+title+'</strong><small>'+detail+'</small></span>'+(active?'<i>↗</i>':'<em>Coming soon</em>')
   find('#actions').append(row)
  }
- link('instagram','Request code on Instagram','Send “MOVIE” in a DM',instagramURL)
- link('cup','Buy me a coffee','Support this project',supportURL)
- link('work','Hire me','Websites and interactive 3D',contactURL)
+ link('instagram','Request code on Instagram','Comment MOVIE for the code',instagramURL)
+ link('cup','Buy me a coffee',supportURL?'Support this project':'Ask by email',supportURL||'mailto:support@kodewaves.in?subject=Buy%20me%20a%20coffee')
+ link('work','Hire me','support@kodewaves.in',contactURL)
  const share=find('#share')
  if(location.protocol==='https:'&&!/^(localhost|127\.|\[::1\]|0\.0\.0\.0|github\.com$)/i.test(location.hostname)){
   const url=location.origin+location.pathname
